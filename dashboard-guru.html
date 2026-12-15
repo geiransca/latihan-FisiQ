@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Guru - FisiQ LMS Fisika SMA</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="dashboard-guru.css">
+</head>
+<body>
+
+    <header class="topbar">
+        <div class="brand">
+            <span class="logo-box">⚛️</span>
+            <div>
+                <strong>FisiQ <span class="badge-guru">DASHBOARD GURU</span></strong>
+                <small>Pahami Fenomena, Asah Logika • Panel Evaluasi Kelas</small>
+            </div>
+        </div>
+
+        <div class="user-area">
+            <div class="user-profile">
+                <div class="avatar" id="guru-avatar">G</div>
+                <div>
+                    <strong id="guru-name-display">Geisha Kirana Sofa</strong>
+                    <small>Guru Fisika SMA</small>
+                </div>
+            </div>
+            <button id="btn-logout" class="btn-logout">Keluar</button>
+        </div>
+    </header>
+
+    <main class="main-container">
+        <section class="hero-banner">
+            <div class="hero-text">
+                <span class="badge-yellow">👩‍🏫 PANEL KENDALI GURU FISIKA</span>
+                <h1 id="guru-greeting">Selamat Datang, Geisha Kirana Sofa!</h1>
+                <p>
+                    Pantau daftar peserta didik <strong>XI-Mipa1 s.d. XI-Mipa4</strong> yang bergabung, periksa jawaban <strong>E-LKPD</strong>, 
+                    dan unduh atau reset rekap nilai <strong>Quiz</strong> per pertemuan maupun per kelas.
+                </p>
+
+                <div class="menu-tabs-grid">
+                    <button class="menu-card-tab active" id="tab-siswa" onclick="bukaTabGuru('siswa')">
+                        <span class="menu-icon">👥</span>
+                        <div>
+                            <strong>Daftar Siswa Bergabung</strong>
+                            <small id="stat-total-siswa">0 Peserta Didik</small>
+                        </div>
+                    </button>
+
+                    <button class="menu-card-tab" id="tab-lkpd" onclick="bukaTabGuru('lkpd')">
+                        <span class="menu-icon">📝</span>
+                        <div>
+                            <strong>Jawaban & Koreksi E-LKPD</strong>
+                            <small id="stat-total-lkpd">Pertemuan 1 • 2 • 3</small>
+                        </div>
+                    </button>
+
+                    <button class="menu-card-tab" id="tab-quiz" onclick="bukaTabGuru('quiz')">
+                        <span class="menu-icon">📊</span>
+                        <div>
+                            <strong>Spreadsheet Nilai Quiz</strong>
+                            <small id="stat-total-quiz">Pertemuan 1 • 2 • 3</small>
+                        </div>
+                    </button>
+                </div>
+            </div>
+
+            <div class="hero-visual">
+                <img src="siswa-sma.png" alt="Ilustrasi Kelas FisiQ" class="hero-img">
+                <div class="floating-pill">XI-Mipa1 – XI-Mipa4 ✨</div>
+            </div>
+        </section>
+
+        <!-- PANEL 1: Daftar Siswa yang Bergabung -->
+        <section id="panel-siswa" class="card-section">
+            <div class="section-header">
+                <div>
+                    <h2>👥 Daftar Peserta Didik yang Bergabung</h2>
+                    <p>Setiap siswa yang masuk melalui halaman awal otomatis tercatat beserta kelasnya.</p>
+                </div>
+                <div class="action-group">
+                    <select id="filter-kelas-guru" class="select-filter" onchange="renderSemuaPanel()">
+                        <option value="semua">Semua Kelas (XI-Mipa1 – 4)</option>
+                        <option value="XI-Mipa1">XI-Mipa1</option>
+                        <option value="XI-Mipa2">XI-Mipa2</option>
+                        <option value="XI-Mipa3">XI-Mipa3</option>
+                        <option value="XI-Mipa4">XI-Mipa4</option>
+                    </select>
+                    <button class="btn-outline" onclick="hapusDataSiswa()">🗑️ Reset Daftar Hadir</button>
+                </div>
+            </div>
+
+            <div class="table-wrapper">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>No</th>
+                            <th>Nama Peserta Didik</th>
+                            <th>Kelas</th>
+                            <th>Pertama Bergabung</th>
+                            <th>Terakhir Aktif</th>
+                            <th>Status Pengerjaan</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tbody-siswa"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- PANEL 2: Rekap Jawaban & Penilaian E-LKPD -->
+        <section id="panel-lkpd" class="card-section hidden">
+            <div class="section-header">
+                <div>
+                    <h2>📝 Rekap Jawaban E-LKPD (Pertemuan 1, 2, dan 3)</h2>
+                    <p>Periksa seluruh jawaban siswa per pertemuan, simpan nilainya, atau reset rekap E-LKPD jika diperlukan.</p>
+                </div>
+                <div class="action-group">
+                    <button class="btn-outline" onclick="resetRekapEvaluasi('lkpd')">🗑️ Reset E-LKPD Pertemuan Ini</button>
+                    <button class="btn-excel" onclick="unduhSpreadsheet('lkpd')">📥 Unduh Spreadsheet E-LKPD (.CSV)</button>
+                </div>
+            </div>
+
+            <div class="action-group" style="margin-bottom: 16px;">
+                <button class="btn-view-ans" id="btn-filter-lkpd-1" onclick="pilihFilterLKPD('E-LKPD Pertemuan 1')" style="padding: 9px 16px; font-size: 0.85rem;">
+                    🌊 E-LKPD Pertemuan 1
+                </button>
+                <button class="btn-view-ans" id="btn-filter-lkpd-2" onclick="pilihFilterLKPD('E-LKPD Pertemuan 2')" style="padding: 9px 16px; font-size: 0.85rem; background:#E2E8F0;">
+                    🚢 E-LKPD Pertemuan 2
+                </button>
+                <button class="btn-view-ans" id="btn-filter-lkpd-3" onclick="pilihFilterLKPD('E-LKPD Pertemuan 3')" style="padding: 9px 16px; font-size: 0.85rem; background:#E2E8F0;">
+                    💧 E-LKPD Pertemuan 3
+                </button>
+            </div>
+
+            <div class="table-wrapper">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>No</th>
+                            <th>Nama Siswa & Kelompok</th>
+                            <th>Kelas</th>
+                            <th>Waktu Kumpul</th>
+                            <th>Lembar Jawaban Siswa</th>
+                            <th>Nilai Koreksi Guru (0–100)</th>
+                            <th>Status / Predikat</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tbody-lkpd"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- PANEL 3: Spreadsheet Nilai & Jawaban Quiz -->
+        <section id="panel-quiz" class="card-section hidden">
+            <div class="section-header">
+                <div>
+                    <h2>📊 Spreadsheet Nilai & Jawaban Quiz (Pertemuan 1, 2, dan 3)</h2>
+                    <p>Kolom disusun rapi: Nama, Kelas, jawaban per nomor soal (P1–P10), Skor, dan Waktu Pengisian.</p>
+                </div>
+                <div class="action-group">
+                    <button class="btn-outline" onclick="resetRekapEvaluasi('quiz')">🗑️ Reset Quiz Pertemuan Ini</button>
+                    <button class="btn-excel" onclick="unduhSpreadsheet('quiz')">📗 Download Spreadsheet Quiz (.CSV)</button>
+                </div>
+            </div>
+
+            <div class="action-group" style="margin-bottom: 16px;">
+                <button class="btn-view-ans" id="btn-filter-quiz-1" onclick="pilihFilterQuiz('Quiz Pertemuan 1')" style="padding: 9px 16px; font-size: 0.85rem;">
+                    🌊 Quiz Pertemuan 1
+                </button>
+                <button class="btn-view-ans" id="btn-filter-quiz-2" onclick="pilihFilterQuiz('Quiz Pertemuan 2')" style="padding: 9px 16px; font-size: 0.85rem; background:#E2E8F0;">
+                    🚢 Quiz Pertemuan 2
+                </button>
+                <button class="btn-view-ans" id="btn-filter-quiz-3" onclick="pilihFilterQuiz('Quiz Pertemuan 3')" style="padding: 9px 16px; font-size: 0.85rem; background:#E2E8F0;">
+                    💧 Quiz Pertemuan 3
+                </button>
+            </div>
+
+            <div class="sheet-formula-bar">
+                <span class="cell-ref" id="sheet-cell-ref">A1</span>
+                <span class="fx-symbol">fx</span>
+                <span id="sheet-formula-text">=REKAP_QUIZ_FISIQ("Quiz Pertemuan 1", "Kelas", "P1:P10", "Skor", "Waktu")</span>
+            </div>
+
+            <div class="spreadsheet-container">
+                <table class="spreadsheet-grid">
+                    <thead>
+                        <tr>
+                            <th class="row-num">#</th>
+                            <th>Nama</th>
+                            <th>Kelas</th>
+                            <th>P1</th>
+                            <th>P2</th>
+                            <th>P3</th>
+                            <th>P4</th>
+                            <th>P5</th>
+                            <th>P6</th>
+                            <th>P7</th>
+                            <th>P8</th>
+                            <th>P9</th>
+                            <th>P10</th>
+                            <th>Skor</th>
+                            <th>Waktu Pengisian</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tbody-quiz-sheet"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <div id="modal-jawaban" class="modal-overlay hidden">
+        <div class="modal-box">
+            <div class="modal-top">
+                <h3 id="modal-jwb-title">Rincian Jawaban Siswa</h3>
+                <button class="btn-close" onclick="tutupModalJawaban()">✕</button>
+            </div>
+            <div id="modal-jwb-body" class="modal-jwb-list"></div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>Dashboard Evaluasi <strong>FisiQ</strong> • Guru Pengampu: <strong>Geisha Kirana Sofa</strong></p>
+    </footer>
+
+    <script src="dashboard-guru.js"></script>
+</body>
+</html>

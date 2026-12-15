@@ -1,0 +1,405 @@
+:root {
+    --cream-bg: #FDFBF7;
+    --cream-card: #FFFBEB;
+    --white: #FFFFFF;
+    --sky-blue: #38BDF8;
+    --sky-dark: #0284C7;
+    --sky-soft: #E0F2FE;
+    --yellow: #FACC15;
+    --yellow-soft: #FEF9C3;
+    --text-dark: #1E293B;
+    --text-muted: #475569;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background-color: var(--cream-bg);
+    color: var(--text-dark);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Topbar / Navbar */
+.topbar {
+    background-color: var(--white);
+    border-bottom: 3px solid var(--sky-soft);
+    padding: 15px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo-box {
+    width: 44px;
+    height: 44px;
+    background: linear-gradient(135deg, var(--sky-blue), var(--sky-dark));
+    color: var(--white);
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+}
+
+.brand strong {
+    display: block;
+    color: var(--sky-dark);
+    font-size: 1.35rem;
+    line-height: 1.1;
+}
+
+.brand small {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+}
+
+.user-area {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.user-profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background-color: var(--sky-soft);
+    padding: 6px 14px 6px 8px;
+    border-radius: 50px;
+}
+
+.avatar {
+    width: 34px;
+    height: 34px;
+    background: linear-gradient(135deg, var(--yellow), #EAB308);
+    color: var(--text-dark);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.95rem;
+}
+
+.user-profile strong {
+    display: block;
+    font-size: 0.85rem;
+    color: var(--text-dark);
+}
+
+.user-profile small {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--sky-dark);
+}
+
+.btn-logout {
+    background-color: #FEE2E2;
+    color: #DC2626;
+    border: none;
+    padding: 9px 18px;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 0.82rem;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn-logout:hover {
+    background-color: #FECACA;
+}
+
+/* Main Container */
+.main-container {
+    flex: 1;
+    padding: 28px 6%;
+    max-width: 1220px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+/* Hero Banner Utama */
+.hero-banner {
+    background: linear-gradient(135deg, var(--sky-soft) 0%, var(--white) 55%, var(--cream-card) 100%);
+    border: 2px solid #BAE6FD;
+    border-radius: 26px;
+    padding: 32px 36px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 30px;
+    margin-bottom: 26px;
+    box-shadow: 0 10px 26px rgba(56, 189, 248, 0.12);
+}
+
+.hero-text {
+    flex: 1.5;
+}
+
+.badge-yellow {
+    display: inline-block;
+    background-color: var(--yellow);
+    color: var(--text-dark);
+    font-size: 0.76rem;
+    font-weight: 700;
+    padding: 5px 14px;
+    border-radius: 50px;
+    margin-bottom: 12px;
+}
+
+.hero-text h1 {
+    font-size: 1.9rem;
+    color: var(--sky-dark);
+    margin-bottom: 10px;
+    line-height: 1.25;
+}
+
+.hero-text p {
+    font-size: 0.92rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+/* Tombol Pemilih Pertemuan 1, 2, 3 */
+.meeting-selector {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.meeting-btn {
+    background-color: var(--white);
+    color: var(--sky-dark);
+    border: 2px solid #BAE6FD;
+    padding: 11px 20px;
+    border-radius: 14px;
+    font-weight: 700;
+    font-size: 0.88rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.meeting-btn:hover {
+    border-color: var(--sky-blue);
+    transform: translateY(-2px);
+}
+
+.meeting-btn.active {
+    background: linear-gradient(135deg, var(--sky-blue), var(--sky-dark));
+    color: var(--white);
+    border-color: var(--sky-dark);
+    box-shadow: 0 8px 18px rgba(56, 189, 248, 0.35);
+}
+
+/* Visual Siswa SMA & Kotak Nilai */
+.hero-visual {
+    flex: 0.75;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+}
+
+.hero-img {
+    width: 195px;
+    max-width: 100%;
+    height: auto;
+    border-radius: 20px;
+    object-fit: contain;
+    animation: floatUpDown 3.2s ease-in-out infinite;
+}
+
+@keyframes floatUpDown {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+}
+
+.stat-floating {
+    margin-top: 10px;
+    background-color: var(--white);
+    border: 2px solid var(--yellow);
+    padding: 8px 18px;
+    border-radius: 16px;
+    text-align: center;
+    box-shadow: 0 6px 16px rgba(250, 204, 21, 0.25);
+}
+
+.stat-floating small {
+    display: block;
+    font-size: 0.72rem;
+    color: var(--text-muted);
+}
+
+.stat-floating strong {
+    font-size: 0.95rem;
+    color: var(--sky-dark);
+}
+
+/* Panel Konten Pertemuan & 3 Kartu Menu */
+.meeting-panel {
+    background-color: var(--white);
+    border: 2px solid #BAE6FD;
+    border-radius: 26px;
+    padding: 28px 32px;
+    box-shadow: 0 10px 24px rgba(56, 189, 248, 0.08);
+}
+
+.meeting-header {
+    margin-bottom: 22px;
+}
+
+.badge-blue {
+    display: inline-block;
+    background-color: var(--sky-soft);
+    color: var(--sky-dark);
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 50px;
+    margin-bottom: 8px;
+}
+
+.meeting-header h2 {
+    font-size: 1.35rem;
+    color: var(--text-dark);
+    margin-bottom: 6px;
+}
+
+.meeting-header p {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+}
+
+/* Grid 3 Kartu: Materi, E-LKPD, Quiz */
+.cards-grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.feature-card {
+    text-decoration: none;
+    color: var(--text-dark);
+    background-color: var(--cream-bg);
+    border: 2px solid #E2E8F0;
+    border-radius: 22px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    transition: all 0.25s ease;
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 24px rgba(56, 189, 248, 0.18);
+}
+
+.card-materi {
+    background: linear-gradient(180deg, #F0F9FF 0%, var(--white) 100%);
+    border-color: #BAE6FD;
+}
+
+.card-lkpd {
+    background: linear-gradient(180deg, var(--cream-card) 0%, var(--white) 100%);
+    border-color: #FDE68A;
+}
+
+.card-quiz {
+    background: linear-gradient(180deg, #EFF6FF 0%, var(--white) 100%);
+    border-color: #93C5FD;
+}
+
+.card-icon {
+    width: 52px;
+    height: 52px;
+    background-color: var(--white);
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.65rem;
+    margin-bottom: 14px;
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.06);
+}
+
+.card-tag {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--sky-dark);
+    letter-spacing: 0.5px;
+    margin-bottom: 6px;
+}
+
+.feature-card h3 {
+    font-size: 1.12rem;
+    margin-bottom: 8px;
+    color: var(--text-dark);
+}
+
+.feature-card p {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    line-height: 1.55;
+    flex: 1;
+    margin-bottom: 16px;
+}
+
+.card-cta {
+    display: inline-block;
+    background-color: var(--sky-dark);
+    color: var(--white);
+    font-size: 0.82rem;
+    font-weight: 700;
+    padding: 9px 16px;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.card-lkpd .card-cta {
+    background-color: var(--yellow);
+    color: var(--text-dark);
+}
+
+/* Footer */
+.footer {
+    background-color: var(--white);
+    border-top: 2px solid var(--sky-soft);
+    padding: 16px 6%;
+    text-align: center;
+    font-size: 0.84rem;
+    color: var(--text-muted);
+    margin-top: 32px;
+}
+
+/* Responsif Layar Kecil */
+@media (max-width: 900px) {
+    .hero-banner {
+        flex-direction: column;
+        text-align: center;
+        padding: 24px;
+    }
+    .meeting-selector {
+        justify-content: center;
+    }
+    .cards-grid-3 {
+        grid-template-columns: 1fr;
+    }
+}

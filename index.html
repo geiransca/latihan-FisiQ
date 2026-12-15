@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FisiQ - Pahami Fenomena, Asah Logika</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="logo">
+            <div class="logo-badge">⚛️</div>
+            <div class="logo-text">
+                <strong>FisiQ</strong>
+                <small>Pahami Fenomena, Asah Logika</small>
+            </div>
+        </div>
+
+        <div class="nav-actions">
+            <button id="theme-toggle" class="btn-icon" title="Ganti Mode Tampilan">🌙</button>
+            <button id="nav-guru-btn" class="btn-guru-nav" onclick="bukaModalLogin('guru')">
+                👩‍🏫 Panel Guru
+            </button>
+            <button id="open-login" class="btn-login" onclick="bukaModalLogin('siswa')">
+                ➜] Login
+            </button>
+        </div>
+    </header>
+
+    <main class="hero-section">
+        <div class="hero-content">
+            <span class="pill-badge">LMS FISIKA JENJANG SMA • KELAS XI MIPA</span>
+            <h1>Pahami Fenomena,<br><span>Asah Logika</span></h1>
+            <p>
+                FisiQ adalah platform pembelajaran fisika interaktif khusus siswa dan guru SMA. 
+                Eksplorasi konsep fisika melalui simulasi fenomena nyata, bahan ajar multirepresentasi, 
+                E-LKPD interaktif, kuis ala Wayground, serta pemantauan nilai kelas dalam satu tempat.
+            </p>
+
+            <div class="hero-cta-group">
+                <button class="btn-primary-siswa" onclick="bukaModalLogin('siswa')">
+                    👨‍🎓 Masuk sebagai Siswa
+                </button>
+                <button class="btn-secondary-guru" onclick="bukaModalLogin('guru')">
+                    👩‍🏫 Dashboard Guru
+                </button>
+            </div>
+
+            <div class="role-preview-cards">
+                <div class="mini-role-card" onclick="bukaModalLogin('siswa')">
+                    <span class="mini-icon">📚</span>
+                    <div>
+                        <strong>Ruang Belajar Murid</strong>
+                        <small>Materi PDF, E-LKPD 1–3, & Quiz Interaktif</small>
+                    </div>
+                </div>
+                <div class="mini-role-card guru-tint" onclick="bukaModalLogin('guru')">
+                    <span class="mini-icon">📊</span>
+                    <div>
+                        <strong>Dashboard Guru Fisika</strong>
+                        <small>Rekap Nilai Quiz, E-LKPD, & Unduh Excel</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="hero-visual-card">
+            <div class="floating-spark s1">✨</div>
+            <div class="floating-spark s2">💡</div>
+            <img src="siswa-sma.png" alt="Siswa SMA FisiQ" class="hero-student-img">
+
+            <div class="module-preview-box">
+                <img src="kapal-selam.png" alt="Hukum Archimedes" class="module-thumb">
+                <div>
+                    <span class="module-tag">MODUL INTERAKTIF • KELAS XI</span>
+                    <h3>Hukum Archimedes & Fluida</h3>
+                    <p>Analisis gaya apung pada kondisi mengapung, melayang, dan tenggelam.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal Login Dual Peran -->
+    <div id="login-modal" class="modal-overlay hidden">
+        <div class="modal-card">
+            <button class="close-modal" onclick="tutupModalLogin()">✕</button>
+            <div class="modal-header">
+                <span class="pill-badge" id="modal-role-pill">AKSES PORTAL FISIQ</span>
+                <h2 id="modal-title">Masuk ke Kelas Fisika</h2>
+                <p id="modal-subtitle">Pilih peran, nama lengkap, dan kelasmu untuk melanjutkan.</p>
+            </div>
+
+            <div class="role-selector">
+                <button type="button" class="role-btn active" id="role-siswa" data-role="siswa" onclick="pilihPeranModal('siswa')">
+                    👨‍🎓 Siswa SMA
+                </button>
+                <button type="button" class="role-btn" id="role-guru" data-role="guru" onclick="pilihPeranModal('guru')">
+                    👩‍🏫 Guru Fisika
+                </button>
+            </div>
+
+            <form id="form-login-fisiq">
+                <div class="input-group">
+                    <label for="username" id="label-username">Nama Lengkap Siswa</label>
+                    <input type="text" id="username" placeholder="Contoh: Nadia Putri" required>
+                </div>
+
+                <!-- Pilihan Kelas Khusus Siswa (XI-Mipa1 sampai XI-Mipa4) -->
+                <div class="input-group" id="siswa-kelas-group">
+                    <label for="siswa-kelas">Kelas</label>
+                    <select id="siswa-kelas" required style="width:100%; padding:12px 14px; border:1.5px solid #CBD5E1; border-radius:12px; font-size:0.92rem; background:#FFFFFF; outline:none;">
+                        <option value="">-- Pilih Kelas --</option>
+                        <option value="XI-Mipa1">XI-Mipa1</option>
+                        <option value="XI-Mipa2">XI-Mipa2</option>
+                        <option value="XI-Mipa3">XI-Mipa3</option>
+                        <option value="XI-Mipa4">XI-Mipa4</option>
+                    </select>
+                </div>
+
+                <!-- Kolom Kode Akses Khusus Guru -->
+                <div class="input-group hidden" id="guru-pin-group">
+                    <label for="guru-pin">Kode Akses Guru</label>
+                    <input type="password" id="guru-pin" placeholder="Masukkan kode akses 6 digit">
+                </div>
+
+                <button type="submit" class="btn-submit-login" id="btn-submit-text">
+                    🚀 Masuk ke Beranda Siswa
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>LMS Fisika <strong>FisiQ</strong> • Tim Penyusun: <strong>Geitsha • Salwa • Zahro • Khairunnisa</strong></p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

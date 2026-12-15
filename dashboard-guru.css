@@ -1,0 +1,461 @@
+:root {
+    --cream-bg: #FDFBF7;
+    --cream-card: #FFFBEB;
+    --white: #FFFFFF;
+    --sky-blue: #38BDF8;
+    --sky-dark: #0284C7;
+    --sky-soft: #E0F2FE;
+    --yellow: #FACC15;
+    --yellow-soft: #FEF9C3;
+    --text-dark: #1E293B;
+    --text-muted: #475569;
+    --sheet-green: #16A34A;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background-color: var(--cream-bg);
+    color: var(--text-dark);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.hidden { display: none !important; }
+
+/* Topbar Seragam Beranda */
+.topbar {
+    background-color: var(--white);
+    border-bottom: 3px solid var(--sky-soft);
+    padding: 15px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+}
+
+.brand { display: flex; align-items: center; gap: 12px; }
+
+.logo-box {
+    width: 44px;
+    height: 44px;
+    background: linear-gradient(135deg, var(--sky-blue), var(--sky-dark));
+    color: var(--white);
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+}
+
+.brand strong {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--sky-dark);
+    font-size: 1.35rem;
+}
+
+.badge-guru {
+    background-color: var(--yellow);
+    color: var(--text-dark);
+    font-size: 0.7rem;
+    padding: 3px 10px;
+    border-radius: 50px;
+}
+
+.brand small { font-size: 0.75rem; color: var(--text-muted); }
+
+.user-area { display: flex; align-items: center; gap: 14px; }
+
+.user-profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--sky-soft);
+    padding: 6px 14px 6px 8px;
+    border-radius: 50px;
+}
+
+.avatar {
+    width: 34px;
+    height: 34px;
+    background: var(--sky-dark);
+    color: var(--white);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+}
+
+.user-profile strong { display: block; font-size: 0.85rem; }
+.user-profile small { display: block; font-size: 0.72rem; color: var(--text-muted); }
+
+.btn-logout {
+    background-color: #FEE2E2;
+    color: #DC2626;
+    border: none;
+    padding: 9px 18px;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 0.82rem;
+    cursor: pointer;
+}
+
+/* Main Container */
+.main-container {
+    flex: 1;
+    padding: 28px 6%;
+    max-width: 1260px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+/* Hero Banner Serupa Beranda */
+.hero-banner {
+    background: linear-gradient(135deg, var(--sky-soft) 0%, var(--white) 55%, var(--cream-card) 100%);
+    border: 2px solid #BAE6FD;
+    border-radius: 26px;
+    padding: 30px 34px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 28px;
+    margin-bottom: 24px;
+    box-shadow: 0 10px 26px rgba(56, 189, 248, 0.12);
+}
+
+.hero-text { flex: 1.55; }
+
+.badge-yellow {
+    display: inline-block;
+    background-color: var(--yellow);
+    color: var(--text-dark);
+    font-size: 0.76rem;
+    font-weight: 700;
+    padding: 5px 14px;
+    border-radius: 50px;
+    margin-bottom: 10px;
+}
+
+.hero-text h1 {
+    font-size: 1.8rem;
+    color: var(--sky-dark);
+    margin-bottom: 8px;
+}
+
+.hero-text p {
+    font-size: 0.92rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.menu-tabs-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+}
+
+.menu-card-tab {
+    background-color: var(--white);
+    border: 2px solid #BAE6FD;
+    border-radius: 18px;
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.2s;
+}
+
+.menu-card-tab:hover { transform: translateY(-3px); }
+
+.menu-card-tab.active {
+    background: linear-gradient(135deg, var(--sky-blue), var(--sky-dark));
+    color: var(--white);
+    border-color: var(--sky-dark);
+    box-shadow: 0 8px 18px rgba(56, 189, 248, 0.35);
+}
+
+.menu-icon {
+    font-size: 1.5rem;
+    background: rgba(255, 255, 255, 0.92);
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.menu-card-tab strong { display: block; font-size: 0.92rem; }
+.menu-card-tab small { display: block; font-size: 0.75rem; opacity: 0.88; }
+
+.hero-visual {
+    flex: 0.65;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.hero-img { width: 175px; }
+
+.floating-pill {
+    margin-top: 8px;
+    background-color: var(--yellow);
+    font-size: 0.76rem;
+    font-weight: 700;
+    padding: 5px 14px;
+    border-radius: 50px;
+}
+
+/* Card Section */
+.card-section {
+    background-color: var(--white);
+    border: 2px solid #BAE6FD;
+    border-radius: 26px;
+    padding: 28px 30px;
+    box-shadow: 0 10px 24px rgba(56, 189, 248, 0.08);
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-bottom: 18px;
+}
+
+.section-header h2 { font-size: 1.25rem; color: var(--sky-dark); }
+.section-header p { font-size: 0.85rem; color: var(--text-muted); }
+
+.action-group { display: flex; gap: 10px; flex-wrap: wrap; }
+
+.select-filter {
+    padding: 9px 14px;
+    border-radius: 12px;
+    border: 1.5px solid #BAE6FD;
+    font-weight: 600;
+    font-size: 0.84rem;
+}
+
+.btn-excel {
+    background-color: var(--sheet-green);
+    color: var(--white);
+    border: none;
+    padding: 10px 18px;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 0.84rem;
+    cursor: pointer;
+}
+
+.btn-outline {
+    background-color: #FFF1F2;
+    color: #BE123C;
+    border: 1.5px solid #FECDD3;
+    padding: 9px 16px;
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 0.82rem;
+    cursor: pointer;
+}
+
+/* Tabel Standar (Siswa & LKPD) */
+.table-wrapper { overflow-x: auto; }
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.88rem;
+}
+
+.data-table th {
+    background-color: var(--sky-soft);
+    color: var(--sky-dark);
+    text-align: left;
+    padding: 12px 14px;
+    font-weight: 700;
+}
+
+.data-table td {
+    padding: 12px 14px;
+    border-bottom: 1px solid #E2E8F0;
+}
+
+.btn-view-ans {
+    background-color: var(--yellow);
+    color: var(--text-dark);
+    border: none;
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 0.78rem;
+    cursor: pointer;
+}
+
+/* =========================================================
+   TAMPILAN SPREADSHEET KHUSUS NILAI QUIZ
+   ========================================================= */
+.sheet-formula-bar {
+    display: flex;
+    align-items: center;
+    background-color: #F8FAFC;
+    border: 1.5px solid #CBD5E1;
+    border-bottom: none;
+    border-radius: 12px 12px 0 0;
+    padding: 8px 14px;
+    font-size: 0.82rem;
+    gap: 12px;
+}
+
+.cell-ref {
+    background: var(--white);
+    border: 1px solid #CBD5E1;
+    padding: 2px 10px;
+    border-radius: 6px;
+    font-weight: 700;
+    color: var(--sheet-green);
+}
+
+.fx-symbol {
+    font-style: italic;
+    font-weight: 800;
+    color: #64748B;
+}
+
+.spreadsheet-container {
+    overflow-x: auto;
+    border: 1.5px solid #CBD5E1;
+    border-radius: 0 0 12px 12px;
+}
+
+.spreadsheet-grid {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+    background-color: var(--white);
+}
+
+.spreadsheet-grid th {
+    background-color: #DCFCE7;
+    color: #14532D;
+    border: 1px solid #CBD5E1;
+    padding: 10px 12px;
+    text-align: left;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.spreadsheet-grid td {
+    border: 1px solid #CBD5E1;
+    padding: 9px 12px;
+    cursor: cell;
+}
+
+.spreadsheet-grid tr:hover td {
+    background-color: #F0FDF4;
+}
+
+.spreadsheet-grid .row-num {
+    background-color: #F1F5F9;
+    text-align: center;
+    font-weight: 700;
+    color: #64748B;
+    width: 42px;
+}
+
+.num-cell {
+    text-align: right;
+    font-weight: 700;
+    color: #0284C7;
+}
+
+.pill-predikat {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 50px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    background-color: var(--yellow-soft);
+    color: #854D0E;
+}
+
+/* Modal Rincian Jawaban */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.55);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 100;
+}
+
+.modal-box {
+    background: var(--white);
+    border-radius: 22px;
+    padding: 24px;
+    width: 100%;
+    max-width: 680px;
+    max-height: 82vh;
+    overflow-y: auto;
+}
+
+.modal-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid var(--sky-soft);
+    padding-bottom: 12px;
+    margin-bottom: 14px;
+}
+
+.btn-close {
+    border: none;
+    background: #F1F5F9;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.modal-jwb-list p {
+    background: #F8FAFC;
+    border-left: 4px solid var(--sky-blue);
+    padding: 10px 12px;
+    border-radius: 8px;
+    margin-bottom: 8px;
+    font-size: 0.85rem;
+    line-height: 1.5;
+}
+
+.footer {
+    background-color: var(--white);
+    border-top: 2px solid var(--sky-soft);
+    padding: 16px 6%;
+    text-align: center;
+    font-size: 0.84rem;
+    color: var(--text-muted);
+    margin-top: 28px;
+}
+
+@media (max-width: 860px) {
+    .hero-banner { flex-direction: column; text-align: center; }
+    .menu-tabs-grid { grid-template-columns: 1fr; }
+}

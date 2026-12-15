@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beranda Siswa - FisiQ LMS Fisika SMA</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="beranda.css">
+</head>
+<body>
+
+    <header class="topbar">
+        <div class="brand">
+            <span class="logo-box">⚛️</span>
+            <div>
+                <strong>FisiQ</strong>
+                <small>Pahami Fenomena, Asah Logika • Ruang Belajar Siswa</small>
+            </div>
+        </div>
+
+        <div class="user-area">
+            <div class="user-profile">
+                <div class="avatar" id="user-avatar">S</div>
+                <div>
+                    <strong id="user-name-display">Siswa SMA</strong>
+                    <small id="user-role-display">XI-Mipa1</small>
+                </div>
+            </div>
+            <button id="btn-logout" class="btn-logout">Keluar</button>
+        </div>
+    </header>
+
+    <main class="main-container">
+        <!-- Hero Banner Siswa -->
+        <section class="hero-banner">
+            <div class="hero-text">
+                <span class="badge-yellow" id="badge-kelas-hero">🎓 KELAS XI MIPA • FISIKA SMA</span>
+                <h1 id="welcome-greeting">Halo, Siswa SMA!</h1>
+                <p>
+                    Pilih pertemuan pembelajaran di bawah ini untuk membaca bahan ajar, mengerjakan <strong>E-LKPD interaktif</strong>, 
+                    dan menguji pemahamanmu lewat tantangan <strong>Quiz</strong>.
+                </p>
+
+                <!-- Pemilih Pertemuan 1, 2, dan 3 -->
+                <div class="meeting-selector">
+                    <button type="button" class="meeting-btn active" id="btn-p-1" onclick="pilihPertemuan(1)">
+                        🌊 Pertemuan 1
+                    </button>
+                    <button type="button" class="meeting-btn" id="btn-p-2" onclick="pilihPertemuan(2)">
+                        🚢 Pertemuan 2
+                    </button>
+                    <button type="button" class="meeting-btn" id="btn-p-3" onclick="pilihPertemuan(3)">
+                        💧 Pertemuan 3
+                    </button>
+                </div>
+            </div>
+
+            <div class="hero-visual">
+                <img src="siswa-sma.png" alt="Siswa Belajar Fisika" class="hero-img">
+                <div class="stat-floating">
+                    <small>Nilai Quiz Terakhir</small>
+                    <strong id="stat-last-grade">Belum dikerjakan</strong>
+                </div>
+            </div>
+        </section>
+
+        <!-- Kartu Detail Pertemuan & 3 Menu Utama (Materi, E-LKPD, Quiz) -->
+        <section class="meeting-panel">
+            <div class="meeting-header">
+                <span class="badge-blue" id="meeting-status-badge">PERTEMUAN 1 • AKTIF</span>
+                <h2 id="meeting-title">Pertemuan 1: Tekanan Hidrostatis & Prinsip Archimedes</h2>
+                <p id="meeting-desc">
+                    Pelajari konsep tekanan hidrostatis, Hukum Pokok Hidrostatis, serta gaya apung Archimedes melalui bahan ajar PDF, E-LKPD interaktif, dan tantangan Quiz.
+                </p>
+            </div>
+
+            <div class="cards-grid-3">
+                <!-- Kartu 1: Materi -->
+                <a href="materi.html?pertemuan=1" id="link-materi" class="feature-card card-materi" onclick="bukaMenuPertemuan(event, 'materi.html')">
+                    <div class="card-icon">📚</div>
+                    <span class="card-tag">BAHAN AJAR</span>
+                    <h3>Materi Pembelajaran</h3>
+                    <p>Baca ringkasan konsep, rumus penting, dan modul PDF interaktif sesuai pertemuan.</p>
+                    <span class="card-cta">Buka Materi ➔</span>
+                </a>
+
+                <!-- Kartu 2: E-LKPD -->
+                <a href="lkpd.html?pertemuan=1" id="link-lkpd" class="feature-card card-lkpd" onclick="bukaMenuPertemuan(event, 'lkpd.html')">
+                    <div class="card-icon">📝</div>
+                    <span class="card-tag">LEMBAR KERJA</span>
+                    <h3>E-LKPD Interaktif</h3>
+                    <p>Amati fenomena, isi tabel prediksi, dan kirim jawaban langsung ke Dashboard Guru.</p>
+                    <span class="card-cta">Kerjakan E-LKPD ➔</span>
+                </a>
+
+                <!-- Kartu 3: Quiz -->
+                <a href="quiz.html?pertemuan=1" id="link-quiz" class="feature-card card-quiz" onclick="bukaMenuPertemuan(event, 'quiz.html')">
+                    <div class="card-icon">⚡</div>
+                    <span class="card-tag">EVALUASI</span>
+                    <h3>Quiz Asah Logika</h3>
+                    <p>Tantangan pilihan ganda berwaktu dengan bonus Streak dan papan peringkat kelas.</p>
+                    <span class="card-cta">Mulai Quiz ➔</span>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>LMS Fisika <strong>FisiQ</strong> • Disusun oleh: <strong>Geitsha • Salwa • Zahro • Khairunnisa</strong></p>
+    </footer>
+
+    <script src="beranda.js"></script>
+</body>
+</html>

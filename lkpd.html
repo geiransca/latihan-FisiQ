@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-LKPD Interaktif - FisiQ LMS Fisika SMA</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="lkpd.css">
+</head>
+<body>
+
+    <!-- Navbar Atas -->
+    <header class="navbar">
+        <div class="brand-logo">
+            <div class="logo-icon">⚛️</div>
+            <div class="logo-info">
+                <strong>FisiQ <span class="badge-lkpd">E-LKPD</span></strong>
+                <small>Lembar Kerja Peserta Didik</small>
+            </div>
+        </div>
+
+        <div class="nav-right">
+            <div class="user-badge">
+                <div class="avatar" id="user-avatar">S</div>
+                <div class="user-detail">
+                    <span id="user-name-display">Siswa SMA</span>
+                    <small id="user-role-display">Kelas XI Fisika</small>
+                </div>
+            </div>
+            <button class="btn-back" onclick="window.location.href='beranda.html'">🏠 Beranda</button>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Hero Banner dengan Animasi Lucu -->
+        <section class="lkpd-hero">
+            <div class="hero-left">
+                <span class="pill-yellow">🧪 EKSPLORASI & PENYELIDIKAN FENOMENA</span>
+                <h1>Pilih Pertemuan E-LKPD</h1>
+                <p>
+                    Silakan pilih tombol pertemuan di bawah ini untuk membuka lembar kerja peserta didik.
+                </p>
+
+                <!-- 3 Tombol Pertemuan: Hanya Pertemuan 1, 2, dan 3 -->
+                <div class="pertemuan-tabs">
+                    <button class="tab-btn active" id="btn-lkpd-1" onclick="pilihLKPD(1)">
+                        <span class="tab-emoji">🌊</span>
+                        <div>
+                            <strong>Pertemuan 1</strong>
+                            <small>LKPD 1</small>
+                        </div>
+                    </button>
+
+                    <button class="tab-btn" id="btn-lkpd-2" onclick="pilihLKPD(2)">
+                        <span class="tab-emoji">🚢</span>
+                        <div>
+                            <strong>Pertemuan 2</strong>
+                            <small>LKPD 2</small>
+                        </div>
+                    </button>
+
+                    <button class="tab-btn" id="btn-lkpd-3" onclick="pilihLKPD(3)">
+                        <span class="tab-emoji">💧</span>
+                        <div>
+                            <strong>Pertemuan 3</strong>
+                            <small>LKPD 3</small>
+                        </div>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Animasi Lucu (Siswa SMA + Gelembung) -->
+            <div class="hero-cute-stage">
+                <div class="bubble b1">🫧</div>
+                <div class="bubble b2">🫧</div>
+                <div class="bubble b3">✨</div>
+                <img src="siswa-sma.png" alt="Siswa SMA FisiQ" class="cute-student">
+                <div class="cute-float-badge">Semangat Praktikum! 🔬</div>
+            </div>
+        </section>
+
+        <!-- Area Lembar Kerja Dinamis (Berubah sesuai tombol Pertemuan 1 / 2 / 3) -->
+        <section class="worksheet-card" id="worksheet-container">
+            <!-- Diisi otomatis oleh lkpd.js -->
+        </section>
+    </main>
+
+    <!-- Footer Tim Pembuat -->
+    <footer class="footer">
+        <p>E-LKPD Interaktif <strong>FisiQ</strong> • Disusun oleh: <strong>Geitsha • Salwa • Zahro • Khairunnisa</strong></p>
+    </footer>
+
+    <script src="lkpd.js"></script>
+</body>
+</html>

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Materi Multirepresentasi - FisiQ LMS Fisika SMA</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="materi.css">
+</head>
+<body>
+
+    <!-- Navbar Atas -->
+    <header class="navbar">
+        <div class="brand-logo">
+            <div class="logo-icon">⚛️</div>
+            <div class="logo-info">
+                <strong>FisiQ <span class="badge-materi">MATERI</span></strong>
+                <small>Bahan Ajar Multirepresentasi • Fisika SMA</small>
+            </div>
+        </div>
+
+        <div class="nav-right">
+            <div class="user-badge">
+                <div class="avatar" id="user-avatar">S</div>
+                <div class="user-detail">
+                    <span id="user-name-display">Siswa SMA</span>
+                    <small id="user-role-display">Kelas XI Fisika</small>
+                </div>
+            </div>
+            <button class="btn-back" onclick="window.location.href='beranda.html'">🏠 Beranda</button>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Hero Banner dengan 3 Tombol Pertemuan & Animasi Lucu -->
+        <section class="materi-hero">
+            <div class="hero-left">
+                <span class="pill-yellow">📚 PAHAMI FENOMENA, ASAH LOGIKA</span>
+                <h1>Pilih Materi Pertemuan</h1>
+                <p>
+                    Pelajari konsep fisika melalui fenomena kontekstual, visualisasi konsep, persamaan matematis, 
+                    dan contoh soal sebelum mengerjakan E-LKPD maupun Quiz!
+                </p>
+
+                <!-- 3 Tombol Pertemuan: Pertemuan 1, Pertemuan 2, Pertemuan 3 -->
+                <div class="pertemuan-tabs">
+                    <button class="tab-btn active" id="btn-materi-1" onclick="pilihMateri(1)">
+                        <span class="tab-emoji">🌊</span>
+                        <div>
+                            <strong>Pertemuan 1</strong>
+                            <small>Materi 1</small>
+                        </div>
+                    </button>
+
+                    <button class="tab-btn" id="btn-materi-2" onclick="pilihMateri(2)">
+                        <span class="tab-emoji">🚢</span>
+                        <div>
+                            <strong>Pertemuan 2</strong>
+                            <small>Materi 2</small>
+                        </div>
+                    </button>
+
+                    <button class="tab-btn" id="btn-materi-3" onclick="pilihMateri(3)">
+                        <span class="tab-emoji">💧</span>
+                        <div>
+                            <strong>Pertemuan 3</strong>
+                            <small>Materi 3</small>
+                        </div>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Stage Animasi Lucu -->
+            <div class="hero-cute-stage">
+                <div class="float-icon f1">💡</div>
+                <div class="float-icon f2">📐</div>
+                <div class="float-icon f3">✨</div>
+                <img src="siswa-sma.png" alt="Siswa SMA Belajar Fisika" class="cute-student">
+                <div class="cute-float-badge">Belajar Seru! 📖</div>
+            </div>
+        </section>
+
+        <!-- Area Konten Materi Dinamis -->
+        <section class="materi-card" id="materi-container">
+            <!-- Diisi otomatis oleh materi.js -->
+        </section>
+    </main>
+
+    <!-- Footer Tim Pembuat -->
+    <footer class="footer">
+        <p>Bahan Ajar Interaktif <strong>FisiQ</strong> • Disusun oleh: <strong>Geitsha • Salwa • Zahro • Khairunnisa</strong></p>
+    </footer>
+
+    <script src="materi.js"></script>
+</body>
+</html>
